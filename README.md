@@ -1,38 +1,84 @@
-# Restaurant Kiosk (Frontend) — Hack Studio Track 2
+# Restaurant_kiosk
 
-## Summary
-A PWA-enabled frontend for a self-serve restaurant ordering kiosk and a kitchen dashboard. Built with React + Vite + Tailwind. Backend simulated using `json-server`. Supports offline cart, offline order outbox and sync, responsive layouts (kiosk/tablet/phone).
+> Frontend PWA for a self-service restaurant kiosk and kitchen dashboard. Built as a React + Vite single-page app with Tailwind for styling and framer-motion for animations. Uses json-server (db.json) as a local mock API and localStorage + a simple outbox pattern to support offline ordering and sync.
 
-## Tech
-- React + Vite
+## Overview
+
+Displays a menu (GET /menu), allows customizing items, manages a persisted cart, places orders (POST /orders) to a mock API or saves them to a local outbox when offline, and shows a kitchen Dashboard that polls /orders and lets staff change order status (PATCH /orders/:id). Service worker / PWA plumbing is present via vite-plugin-pwa (vite.config.js + registerSW usage).
+
+## Key capabilities
+
+- Menu browsing with categories and animated ItemCard (src/components/Menu.jsx, ItemCard.jsx)
+- Item customization modal with modifiers and quantity (src/components/ItemModal.jsx)
+- Persisted cart in localStorage (rk_cart_v1) and cart outbox (rk_outbox_v1) via useCart (src/hooks/useCart.js)
+- Offline-first behavior: cached menu in localStorage and outbox pattern for offline order placement
+- Kitchen Dashboard polling orders and updating statuses (src/pages/Dashboard.jsx, src/components/OrderCard.jsx)
+- PWA configuration (vite.config.js) with workbox runtimeCaching for menu
+- Animated UX using framer-motion across multiple components
+
+## Technology
+
+- React 19 (JSX)
+- Vite
 - Tailwind CSS
-- json-server (mock API)
+- framer-motion
 - axios
-- vite-plugin-pwa (optional for offline caching)
+- json-server (mock API)
+- vite-plugin-pwa
+- idb (dependency present but not visibly used in provided files)
 
-## How to run locally
-1. Install: `npm install`
-2. Start mock API: `npm run start:api` (runs at http://localhost:3001)
-3. Start frontend: `npm run dev` (open printed URL, e.g. http://localhost:5173)
+## Repository structure
 
-## Endpoints (mock)
-- `GET /menu` — returns menu items
-- `GET /orders` — returns orders
-- `POST /orders` — place order
-- `PATCH /orders/:id` — update order status
+The following top-level files and directories were observed in the repository:
 
-## Offline behavior
-- Menu cached in `localStorage.rk_cached_menu` (and via Service Worker if PWA enabled).
-- Cart persisted in `localStorage.rk_cart_v1`.
-- When placing order offline, order saved to `localStorage.rk_outbox_v1`. Use **Sync** button to push pending orders when online.
+- `.gitignore`
+- `README.md`
+- `db-1757422712777.json`
+- `db.json`
+- `eslint.config.js`
+- `index.html`
+- `package-lock.json`
+- `package.json`
+- `postcss.config.js`
+- `public`
+- `src`
+- `tailwind.config.js`
+- `vite.config.js`
 
-## Demo steps (record this)
-1. Browse menu, customize and place an order.
-2. Open Dashboard → you will see the new order appear (polling).
-3. Change status to Preparing → Ready → Completed.
-4. Demonstrate offline: go offline, place order (saved to outbox), go online, click Sync.
+## Getting started
 
-## Notes
-- To switch from JSON server to MSW (mock worker), replace API calls with MSW handlers (not included here).
-- For production, replace json-server with a real backend and add authentication.
+This repository includes a `package.json`. Install dependencies with the package manager declared by the project, then use the scripts below where applicable.
 
+```bash
+npm install
+npm run dev
+npm run build
+```
+
+Available package scripts:
+- `npm run dev` — vite
+- `npm run build` — vite build
+- `npm run preview` — vite preview
+- `npm run start:api` — json-server --watch db.json --port 3001 --delay 600
+
+## Configuration
+
+Single-page React app (src/) with routes (src/App.jsx) for Kiosk and Dashboard. UI broken into components (src/components/*) and a domain hook useCart (src/hooks/useCart.js) that encapsulates cart, localStorage persistence and outbox sync. Network layer uses an axios wrapper (src/api/api.js). Mock backend lives in db.json and is run by json-server via npm script. Dashboard polls the API; Kiosk polls individual order status. PWA service worker configured in vite.config.js (VitePWA) and registered in src/main.jsx.
+
+## Development and quality notes
+
+- No dedicated test files were identified in the audited tree.
+- No continuous-integration configuration was identified during the audit.
+
+### Current improvement opportunities
+
+- Add basic test coverage: create unit tests for useCart (addToCart, placeOrder offline path, syncOutbox) and components (ItemModal behaviour) — add a test runner (Jest or Vitest) and npm script (e.g., test, test:watch)
+- Add lint & format scripts in package.json and a pre-commit hook (e.g., lint-staged) to run ESLint (eslint.config.js) and Prettier
+- Guard service worker registration in src/main.jsx so it only runs in production and when VitePWA is available (wrap registerSW() call with feature check)
+- Improve sync robustness: in src/hooks/useCart.js, attach a durable unique client-side ID to outbox items and map temporary IDs to server IDs on successful sync; add retries/backoff
+- Add defensive validation before calling API (validate order payload shape and required fields in Kiosk.onPlaceOrder and useCart.placeOrder)
+- Add a small README section or runtime check warning for PWA dev vs production to avoid caching localhost assets in a deployed site
+
+## Contributing
+
+Before submitting changes, keep the implementation aligned with the existing project structure, add or update relevant tests where the project supports them, and describe any configuration changes in the pull request.
