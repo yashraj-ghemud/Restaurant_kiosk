@@ -1,4 +1,32 @@
-# Restaurant_kiosk
+<p align="center">
+  <img src="./.github/readme-assets/signal.gif" alt="Animated signal / product visual for Restaurant_kiosk" width="100%" />
+</p>
+
+<h1 align="center">Restaurant_kiosk</h1>
+
+<p align="center"><strong>Frontend PWA for a self-service restaurant kiosk and kitchen dashboard. Built as a React + Vite single-page app with Tailwind for styling and framer-motion for animations. Uses json-server (db.json) as a local mock API and localStorage + a simple outbox pattern to support offline ordering and sync.</strong></p>
+
+<p align="center"><code>REPO//SIGNAL</code> · <code>SIGNAL / PRODUCT</code> · <code>LOOPING README EXPERIENCE</code></p>
+
+## Live signal
+
+| Lens | Readout |
+| --- | --- |
+| Portfolio lane | **SIGNAL / PRODUCT** |
+| Code surface | **32** tracked files observed |
+| Primary materials | **React JSX, JavaScript, JSON, CSS** |
+| Verification | **0** test-related files observed |
+
+> A moving scan of the project surface. The animated frame above is a lightweight visual signature; the sections below remain the source of truth for implementation details.
+
+## Motion map
+
+`SIGNAL` → `SHAPE` → `RELEASE`
+
+Use the animated banner as the first signal, then move into the implementation dossier. The recommended next step is to verify the documented setup command against the repository scripts before extending the project.
+
+<details open>
+<summary><strong>Open the full project dossier</strong></summary>
 
 > Frontend PWA for a self-service restaurant kiosk and kitchen dashboard. Built as a React + Vite single-page app with Tailwind for styling and framer-motion for animations. Uses json-server (db.json) as a local mock API and localStorage + a simple outbox pattern to support offline ordering and sync.
 
@@ -82,3 +110,9 @@ Single-page React app (src/) with routes (src/App.jsx) for Kiosk and Dashboard. 
 ## Contributing
 
 Before submitting changes, keep the implementation aligned with the existing project structure, add or update relevant tests where the project supports them, and describe any configuration changes in the pull request.
+
+</details>
+
+---
+
+<p align="center"><sub>README motion system · visual layer by RepoSignal · implementation details remain project-specific</sub></p>
