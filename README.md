@@ -6,8 +6,7 @@ A self-order screen for the front of the shop and a live order board for the kit
 
 **[Order something →](https://yashraj-ghemud.github.io/Restaurant_kiosk/)**
 
-<img src=".github/readme-assets/screen.jpg" alt="Screenshot of Restaurant Kiosk" width="49%">
-<img src=".github/readme-assets/screen2.jpg" alt="Screenshot of Restaurant Kiosk" width="49%">
+<img src=".github/readme-assets/screen.jpg" alt="Screenshot of Restaurant Kiosk" width="48%"> <img src=".github/readme-assets/screen2.jpg" alt="Screenshot of Restaurant Kiosk" width="48%">
 
 - Pick a dish, choose extras, send the order.
 - Open **Dashboard** in a second tab and move the order from received to preparing to ready. The customer screen follows.
