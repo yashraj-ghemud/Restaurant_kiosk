@@ -3,20 +3,21 @@ import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 
 export default defineConfig({
+  base: './',
   plugins: [
     react(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['favicon.svg'],
+      includeAssets: ['vite.svg', 'images/*'],
       manifest: {
         name: 'Restaurant Kiosk',
         short_name: 'Kiosk',
-        start_url: '/',
+        start_url: './',
         display: 'standalone',
         background_color: '#ffffff',
         icons: [
-          { src: '/pwa-192.png', sizes: '192x192', type: 'image/png' },
-          { src: '/pwa-512.png', sizes: '512x512', type: 'image/png' }
+          { src: 'images/pwa-192.png', sizes: '192x192', type: 'image/png' },
+          { src: 'images/pwa-512.png', sizes: '512x512', type: 'image/png' }
         ]
       },
       workbox: {

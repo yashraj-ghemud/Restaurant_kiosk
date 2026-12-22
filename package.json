@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "dev:server": "vite --mode api",
     "build": "vite build",
     "preview": "vite preview",
     "start:api": "json-server --watch db.json --port 3001 --delay 600"

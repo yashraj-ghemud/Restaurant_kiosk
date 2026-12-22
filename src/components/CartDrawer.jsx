@@ -69,7 +69,7 @@ export default function CartDrawer({ cart, onUpdateQty, onRemove, onPlaceOrder, 
               }}
             >
               <motion.img
-                src={item.image || "/images/vegburger.png"}
+                src={item.image || `${import.meta.env.BASE_URL}images/vegburger.png`}
                 alt={item.name}
                 className="w-12 h-12 object-cover rounded-lg border-2 border-purple-200"
                 animate={{

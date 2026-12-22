@@ -9,10 +9,10 @@ function getItemImage(itemOrName) {
   const item = typeof itemOrName === "string" ? { name: itemOrName } : itemOrName || {}
   if (item.image) return item.image
   const n = (item.name || "").toLowerCase()
-  if (n.includes("burger")) return "/images/burger.png"
-  if (n.includes("pizza")) return "/images/pizza.png"
-  if (n.includes("coke") || n.includes("cola")) return "/images/cola.png"
-  return "/images/placeholder.png"
+  if (n.includes("burger")) return `${import.meta.env.BASE_URL}images/vegburger.png`
+  if (n.includes("pizza")) return `${import.meta.env.BASE_URL}images/pizza.png`
+  if (n.includes("coke") || n.includes("cola")) return `${import.meta.env.BASE_URL}images/cola.png`
+  return `${import.meta.env.BASE_URL}images/vegburger.png`
 }
 
 function ConfettiParty({ show }) {

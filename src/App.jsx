@@ -1,5 +1,5 @@
 import React from 'react';
-import { BrowserRouter, Routes, Route, Link, Navigate, useLocation } from 'react-router-dom';
+import { HashRouter, Routes, Route, Link, Navigate, useLocation } from 'react-router-dom';
 import Kiosk from './pages/Kiosk';
 import Dashboard from './pages/Dashboard';
 import { AnimatePresence, motion } from 'framer-motion';
@@ -27,7 +27,7 @@ function AnimatedRoutes() {
 
 export default function App() {
   return (
-    <BrowserRouter>
+    <HashRouter>
       <div className="min-h-screen bg-gray-50">
         <motion.header className="bg-white shadow p-3"
           initial={{ opacity: 0, y: -20 }}
@@ -51,6 +51,6 @@ export default function App() {
           <AnimatedRoutes />
         </main>
       </div>
-    </BrowserRouter>
+    </HashRouter>
   );
 }

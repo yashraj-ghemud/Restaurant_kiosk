@@ -317,7 +317,7 @@ export default function Kiosk() {
                       delay: index * 0.3,
                     }}
                   >
-                    ${order.total?.toFixed(2)}
+                    ₹{order.total?.toFixed(2)}
                   </motion.div>
                 </motion.div>
               ))}
